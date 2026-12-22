@@ -4,6 +4,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Group action updates so coupled actions (e.g. github/codeql-action/init and /analyze)
+    # always update together in one PR
+    groups:
+      github-actions:
+        patterns:
+          - "*"
   # The app itself has no packages; the test project does
   - package-ecosystem: nuget
     directory: /tests/AdDiag.Tests
